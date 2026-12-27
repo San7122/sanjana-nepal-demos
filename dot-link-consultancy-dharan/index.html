@@ -23,13 +23,21 @@ h2.big{font-size:clamp(30px,5.4vw,46px);font-weight:900;margin:18px 0 14px}
 .topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .topbar b{color:var(--mint)}
 header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 2px 18px rgba(10,6,48,.1)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;color:var(--indigo);line-height:1.05}
 .logo .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,var(--navy2),var(--green));color:#fff;display:grid;place-items:center;font-size:19px}
-.logo small{display:block;font-size:9.5px;font-weight:800;color:var(--slate);letter-spacing:2.4px}
+.logo small{display:block;font-size:9.5px;font-weight:800;color:var(--slate);letter-spacing:2.4px;margin-top:2px}
+.logo-text{position:relative;display:block;padding-top:13px}
+.logo-text .word{white-space:nowrap}.logo-text .word b{color:var(--green);font-weight:900}
+.logo-plane{position:absolute;left:-4px;top:-3px;width:calc(100% + 14px);height:20px;overflow:visible;pointer-events:none}
+.logo-plane .trail{fill:none;stroke:var(--green2);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:125;stroke-dashoffset:125;animation:trail 4.6s ease-in-out infinite}
+.logo-plane .trail-soft{fill:none;stroke:rgba(34,197,94,.28);stroke-width:5;stroke-linecap:round;stroke-dasharray:125;stroke-dashoffset:125;animation:trail 4.6s ease-in-out infinite}
+@keyframes trail{0%{stroke-dashoffset:125;opacity:0}8%{opacity:1}62%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.logo-plane .plane{fill:var(--indigo)}
+.logo.static .logo-plane .trail,.logo.static .logo-plane .trail-soft{animation:none;stroke-dashoffset:0;opacity:1}
 .menu{display:none;gap:26px;font-weight:700;font-size:15px;color:var(--indigo)}
 .burger{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid #dcdaf2;border-radius:12px;background:#fff;cursor:pointer}
-.burger svg{width:22px;height:22px;stroke:var(--indigo);stroke-width:2.2;stroke-linecap:round}
+.burger svg{width:22px;height:22px;stroke:var(--indigo);stroke-width:2.6;stroke-linecap:round}
 .mnav{display:none;flex-direction:column;padding:6px 0 16px;gap:2px}
 .mnav.open{display:flex}.mnav a{padding:11px 6px;font-weight:700;color:var(--indigo);border-bottom:1px solid #eeeafc}
 /* hero continuous dark */
@@ -189,7 +197,7 @@ footer p{font-size:15px}
 </style></head><body>
 <div class="topbar"><div class="wrap"><span><b>Sample Demo</b> · design preview for DOT Link Consultancy</span><span>Bhanu Chowk, Dharan · <a href="tel:+9779860998424">+977 9860998424</a></span></div></div>
 <header><div class="wrap"><nav class="nav">
-<a class="logo" href="#top"><span class="mark">D</span><span>DOT Link<small>CONSULTANCY · DHARAN</small></span></a>
+<a class="logo" href="#top" aria-label="DOT Link Consultancy Dharan"><span class="mark">D</span><span class="logo-text"><svg class="logo-plane" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path class="trail-soft" d="M2 17 C35 5 78 3 112 9"/><path class="trail" d="M2 17 C35 5 78 3 112 9"/><g class="plane"><g transform="rotate(90) scale(.78) translate(-12 -12)"><path d="M21.5 15.5v-2l-8.5-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5v5l-8.5 5v2l8.5-2.5v5L7 20v1.5l4.5-1 4.5 1V20L13 18v-5l8.5 2.5z"/></g><animateMotion dur="4.6s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.62;1" path="M2 17 C35 5 78 3 112 9"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="4.6s" repeatCount="indefinite"/></g></svg><span class="word">DOT <b>Link</b></span><small>CONSULTANCY · DHARAN</small></span></a>
 <div class="menu"><a href="#about">About</a><a href="#services">Services</a><a href="#destinations">Destinations</a><a href="#stories">Success Stories</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 <a class="btn small" href="https://wa.me/9779860998424?text=Namaste%2C%20I%20want%20free%20study%20abroad%20counselling." target="_blank" rel="noopener">Free Counselling</a>
 <button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -324,7 +332,7 @@ footer p{font-size:15px}
 </div></section>
 
 <footer><div class="wrap"><div class="foot-grid">
-<div><a class="logo" href="#top" style="color:#fff"><span class="mark">D</span><span>DOT Link<small style="color:#a79fe0">CONSULTANCY · DHARAN</small></span></a>
+<div><a class="logo static" href="#top" style="color:#fff" aria-label="DOT Link Consultancy Dharan"><span class="mark">D</span><span class="logo-text"><svg class="logo-plane" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path class="trail-soft" d="M2 17 C35 5 78 3 112 9"/><path class="trail" d="M2 17 C35 5 78 3 112 9"/><g class="plane" transform="translate(112 9) rotate(18)"><g transform="rotate(90) scale(.78) translate(-12 -12)"><path d="M21.5 15.5v-2l-8.5-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5v5l-8.5 5v2l8.5-2.5v5L7 20v1.5l4.5-1 4.5 1V20L13 18v-5l8.5 2.5z" fill="#6ee7a8"/></g></g></svg><span class="word">DOT <b>Link</b></span><small style="color:#a79fe0">CONSULTANCY · DHARAN</small></span></a>
 <p style="margin-top:16px">Study abroad counselling, IELTS/PTE and Japanese language classes, and visa guidance from Bhanu Chowk, Dharan.</p></div>
 <div><h4>Explore</h4><a href="#about">About us</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#stories">Success stories</a><a href="#faq">FAQ</a></div>
 <div><h4>Destinations</h4><a href="#destinations">Japan</a><a href="#destinations">Australia</a><a href="#destinations">United Kingdom</a><a href="#destinations">New Zealand</a><a href="#destinations">USA</a><a href="#destinations">Europe</a><a href="#destinations">South Korea</a></div>
