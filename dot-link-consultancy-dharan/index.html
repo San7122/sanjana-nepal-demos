@@ -206,6 +206,22 @@ footer p{font-size:15px}
 .flagwrap::before{content:"";position:absolute;left:3px;top:0;width:5px;height:118px;border-radius:3px;background:linear-gradient(90deg,#8b93a7,#e8ecf4 45%,#6d7488);box-shadow:2px 2px 6px rgba(0,0,0,.35)}
 .flagwrap::after{content:"";position:absolute;left:0;top:-7px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#e9c766 55%,#b98a1e);box-shadow:0 2px 5px rgba(0,0,0,.35)}
 .flagwrap canvas{position:absolute;left:8px;top:3px;width:164px;height:104px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+
+.story-marquee{margin-top:38px;display:grid;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sm-row{overflow:hidden;padding-top:10px;margin-top:-10px}
+.sm-track{display:flex;gap:14px;width:max-content;padding-right:14px;animation:smLeft 34s linear infinite}
+.sm-row.rev .sm-track{animation:smRight 38s linear infinite}
+.story-marquee:hover .sm-track{animation-play-state:paused}
+@keyframes smLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes smRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.sm-card{position:relative;display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid #e3e0f5;border-radius:999px;padding:10px 20px 10px 10px;box-shadow:0 10px 24px rgba(16,8,64,.08);white-space:nowrap}
+.sm-ava{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#d9d4fb,#bdeed0);border:2.5px solid #22c55e}
+.sm-ava svg{width:26px;height:26px;stroke:#1b1d62;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sm-card b{display:block;color:var(--indigo);font-size:15.5px;line-height:1.25}
+.sm-card .sm-country{display:flex;align-items:center;gap:6px;color:#5b5f7a;font-size:13.5px;font-weight:700}
+.sm-card .sm-country img{width:22px;height:15px;object-fit:cover;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sm-visa{background:#16a34a;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.2px;padding:5px 11px;border-radius:999px;margin-left:4px}
+.sm-sample{position:absolute;top:-8px;right:16px;background:#fff4d6;color:#8a6d00;border:1px solid #ecd27a;font-size:9px;font-weight:900;letter-spacing:1.4px;padding:2px 8px;border-radius:999px}
 </style></head><body>
 <div class="topbar"><div class="wrap"><span><b>Sample Demo</b> · design preview for DOT Link Consultancy</span><span>Bhanu Chowk, Dharan · <a href="tel:+9779860998424">+977 9860998424</a></span></div></div>
 <header><div class="wrap"><nav class="nav">
@@ -315,11 +331,7 @@ footer p{font-size:15px}
 <span class="eyebrow"><i></i>Success stories</span>
 <h2 class="big">Our students on their way. You could be next.</h2>
 <p class="lead">This section will showcase DOT Link students who received their visas. The cards below are sample placeholders until real stories are added.</p>
-<div class="story-grid">
-<div class="story reveal"><span class="sample-tag">SAMPLE</span><div class="avatar">PHOTO</div><h3>Student name</h3><p>Destination country and college will appear here with the student's real story.</p></div>
-<div class="story reveal"><span class="sample-tag">SAMPLE</span><div class="avatar">PHOTO</div><h3>Student name</h3><p>Visa success details will appear here once the client shares verified stories.</p></div>
-<div class="story reveal"><span class="sample-tag">SAMPLE</span><div class="avatar">PHOTO</div><h3>Student name</h3><p>Real photos and names only — nothing is invented for this section.</p></div>
-</div>
+<div class="story-marquee" id="storyMarquee" aria-label="Sample student success cards"></div>
 <div style="text-align:center;margin-top:34px"><a class="btn wa" href="https://wa.me/9779860998424?text=Namaste%2C%20I%20want%20to%20start%20my%20study%20abroad%20journey." target="_blank" rel="noopener">Start my journey on WhatsApp</a></div>
 </div></section>
 
@@ -808,6 +820,26 @@ if('IntersectionObserver' in window&&grid){
   else if(!vis&&running){running=false;if(raf)cancelAnimationFrame(raf);}
  },{threshold:.04}).observe(grid);
 }else{running=true;raf=requestAnimationFrame(loop);}
+})();
+</script>
+
+<script>
+(function(){
+var box=document.getElementById('storyMarquee');if(!box)return;
+var FLAGS={'jp':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAAOVBMVEW8AC3ILFHUW3jbdY3DG0PghpvmoLH////kl6n55ur22uC/Czb+/Pzxy9TKNlntu8fPSWnrsb7MP2AZmjhmAAAA40lEQVRYw+3Wyw6EIAwF0PK0vETn/z92Nm6M0rGFZBZy1+SEQCgXlsGBCU7wtWDcvXN+j2PA4BQcUS50g1HDKTr2gR4uwR7QwU2cHNRwGyMFPTSCMrBAM0UCZtsGbRaAHoh4AbhS4MoHI5AJbNDRILLBjQY1G1xp8MMGLQ1aLpjhR/K/d7goGlSjb3ljg4YGHRssNBj5b1mJjpAAUfTyqHlIbHHNoomdWl4qg/8UL/31zOBfr3Ex2NMc6uUcU+3rNsGcyGR+1aUH7Qv1MXmsxv72daAVsYZHS5822DxL+wRfDX4B50xfz1QVWiYAAAAASUVORK5CYII=','kr':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA3lBMVEX///8AR6DNLjoAAADt7e0UFBQODg7p6em3t7fz8vP5+PhXV1egoKBOTk6np6caGhqamppCQkKRkZG8vLzj4+M7OzsJCQm0MEYRRJfAMUNcXFxkZGTHx8evr69xcXGzs7O6y+TRPUjonqRyOWgRU6bV1dVJSUk1NTVtlsnihY2lvt79/P0cRJL0zdDvub4sLCxfX19Gerrca3SQrtZfO3DV4O/XWGGCpNA3QITUcX1cicL21tlUhL/ki5KlMk6/v7+9r8UhX6xxb5+TNVf55edCPn8nTpi2cYnVo7HMzMwEGb/sAAACqUlEQVRYw+2XaXOiQBCGgR5uDUQELxCjxgtjvHJnk72P//+HdoaIjgrMSKVqa6vSVX4Q22d46aH7HUH4iP8imhW+vIrJl3cG4PDkaQBnPHmqDGXDZSId1yiDrHIAcRpqg4dQXhJSPWgjvDSbVwIIfICKppSyk2xFqwD4WHSJxasqYOoWuLoM59lZ51jFECyjeX3JApLUFnjVJijV/GWrAC2dWWkbQHOIYIYY8mCw6FeHUemqB3MiGD/uAXX5qjteLsfdmbFXOsEFSzdBUXMFWzoRXKbS9PGFtImL7hapDn2El28ha2/pY8EOFmufUUK6W1yMnO1UK1qSnwm8vG6R6qq7/aUvpYMYR5ufBmAhomg+zKu0PsfVpQTfSkfxQFfaI5XOf0HlEhYcbL59klKiu3vnA1vWWBsRGTIke+tJSo0rqtKI42X23STrVzrwNqm065/UFqNOQ8q/xVPjawZPGhcE/jwEfev1XuLdWIx3I9ZoWmNdF3H8IBe/FwJ2xDXFq03Ft6jXij7EiSi+HPMwsSHNigLriehaXdxFryDwhtxNj2ydRo/miVPpqVhV+vHf79f34kE0omLARzEjHgruw0kW8PdpHH+4eZejL+m86aZvo+EfDhzdbTrpwM+ndJsg7ofJABil8e6oyVdi9UMdz2OV8izPx7znpHnhjo0/zbyOjWcKHqAmNUSjo3t8jChLYIKsz3PcA5liWHAYUFNv0qdx/RU19cIQ54V5Uy+ey3jlvfFtrLbI/kin5zK2BOX8uUwm2byqtNV9o2Z0VqPFYnHX2Td9gtpWVIZzIJULUSDbAYe3sa0QOUwXSwRzui+Px32R1CafPyRWicMfEjFvhi7fwYbEzIUcDvZEjz3gOQUQU+wyHUZ8ClB4TgHvfk4RBPOdT1If8a/jL1S9MUKKtUGPAAAAAElFTkSuQmCC','au':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAXVBMVEXkACvv8fZ+jrMIKG4OLHFBWY9Va5sBIWn////rQGD4v8ntvMkqRYGAkLR2h64zTYdKYZX3+Pujr8keO3rX2+e7w9fwcIiPnb0CImrr5exgdKGWo8H6z9erts7yzddHEiheAAABrklEQVRIx+2VyZKEIBBEQVASGwH3trf//8w5uAu2xAzHqYMRlvCiCrJSInOAJlzMkYEQQpAtCZ7cJJG5CAwiicwBqrkfyPVtXBEMTKYNc5U7IF+/BgMFL3bIDXDFFdy39373AsUeuQCvcEKk6Qlwh3yMwMcljlVtWzEXmI5hq08nuxdQjsBheqvstMBt+An0btMEThBCPFlnp9KAVi4wNNye66SoRUwgE4JFBZ7oMDrw15eyFST3yaYEXp3shhE4vX3OZbO6R//uC0fYFMglkbdV2HPmKGx34CrgcRi9BbcbPR+ScZvy/eXaFuVbbc1hgzuYgwfZDkN7qNDoTYYU5bRJ++xLz0g9H1gFHCe4FpuaybY6n8HOVc4DZ8syVd9ks8d5fwEUyOVSjrX1d4P9WxgTF6goVXErfD4jtxx0hkpFBhZJRGCaMdE0gmVpJCBr6BuoaMNitZyO9meinSFvAKDhkYAsoWOFVF/3zNgl8K503wJA2+urppnKrGIBsjEoS4Qo8UlpH6LDDNZuzOZ8jBugMQFAnQmR6WsgM8NgQlqul8f3uNfG1PH98B8oxA8n5FdQBY0ijQAAAABJRU5ErkJggg==','nz':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAe1BMVEUBIWnnv8rv8faCkbTWTGNAWI9Wa5vIEC7///8OLHF+j7PVS2Hxw8ryxs1ldqJ4h65OY5Z9jbLheYrMIz/IlqrXiJr19vqhrMYySYMGJmzEgJbLGTXx0dilobzRprfXYXbRN0+vhZ+qfZm0tMv21drIr8AaN3jy3+Tz3+SkGER9AAABWElEQVRIx+2V2ZKDIBBFiRppYgIat7hnm+X/v3AI7oIpx+JhpspbvtAlx772FZF1AjA8glrZgLnA7grE21nYOaKlsrBAMqIGEiZwAIuBr+cL5IHIQHJocIa3GIiI2SKF8QGwx5kE/UY9knfZAVfjJkhaA+kCnO2qqvtabpyfrfMTIKqB33yV81XsNjcott5uKiBIEkBJ0kYWZlnIZCBeKHmn6/sqz+uBxf1eaAVexKUROKPVQxnE51MZmwjgybPyVQP56pWj/F1sWgVMEWwD4MSzveuDzStHh1ekYNNJkEvf/7jM4Uaf3gyynHS7vzpEjZMPBxmZxME1LEf5K1w2bNqMGhxTHV+sRXavKUmxPzHIi6Mp992pDlivQfYjSKt3E0JjnOoXUBvvOqSI2EizErRp058RIZrjTanmDtNUq99HlWXVQ6drE2NTq+MgDAOtQD4StkX9X+gHmdQbc6cgImIAAAAASUVORK5CYII=','us':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAqCAMAAAATdiw4AAAAS1BMVEWzGUL///8KMWHsxtDZjKHGU3IMNGMgQ28nSXQ1VX1xXYBgeZiJnLP//v7CzNhGZIgRN2bl6e9RbY+xvc1wh6Prxc+Zqr709vhyX4F3rzwPAAABHklEQVRIx+2UwW7CMBQEzQD77MYkjgmh//+lvUAhFkplK4dWdA5W5rJStKvn+AFXCzYFUNcJwmSUXh+ofgBiBIZelF4fiBKBlAgkyWzp7Ou4OIBu9ODHDnQ+69lhV8fJgWGelOQNw/ulNwRaP4BiFAy9UfqhEgcxILoOEaJQ4Q2lQJgNbA6gadKz0xb4ai4351iJgw7AB7h9Lr2hlOtjLlej9IbZrA+7IRDyaGBjBs2znr2pFMMPKGkwjBCW3hDo+3wfcu49pTdcm2LYhTcdhxANLD6G/e20lbI27IbATJJ8kBKZlMgkcfeG4/DyDj68oRTvgdsjSq8O/PxYp/qXT7tNOW0feNlvysW9Ib+/5c0DjxvzB1o+bMz/cXgHvgD4OyGtUE286gAAAABJRU5ErkJggg==','eu':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAAQlBMVEUAM5kENpZkb1wMOpEdRIcuTnx4e1D/ywBVZmX4yAI6VnWTi0DHqiCckDqKhkXovgwFNpSomDO4oSnOrhzYtBZKX2uk3AMzAAABPUlEQVQYGe3B2Y6jMBBA0eu1ygaz5/9/dSBqtdSRIJjkbTiH2+1XznxXKXyFyWy0F+mVTR74hB15yiKZp1G5Ls9JFsuqs7ZjZRdJc+YqE0QiGweOTRQJXGfnsfBHKbNyXYDAHwEClwwcGqjVcKihitFHsurZ4dWmhxoq2CTSsasTSUqVNvUc6FNLlaExMbArRNMM3A553vJU8CNvjZ6zQmlTEzkUmzSVwElWpHUccq2I5SyfUsMbJSXHWaqu4Y3GqXKW4b/kOeSpNQ0cMBNVTDPKVDw7fJlk7AwVfC8psysn6T1V5rZnn+nbmSpGyZ5dIaMDtQyrgRcDH/GRF9Hzidjyoo1cF2aRRdl4z0YXkTZwmU+iPHUdTyrJcV2Mj8JKl5QWZTU+ush1DhwbFVE2Dhxf0E1T5JsCBG63H/8AhrUJO3XKJvQAAAAASUVORK5CYII=','gb':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAM1BMVEX///+6w9fzytGrtc3WTWM3UInxxMvIEC4BIWnAyNqqtc22wNT0ztTs7vT109n88fPO1OI8OV3ZAAABE0lEQVRIx+3XtxaDMAwF0AfBlFD//2tDDbasYnIYMvAGBpd7WJAEihJbWlezeQHVHuDNn3EZumI5MWvrQyNt0Oe2wyppgSEHlIVB6qBrkYdCRhcoqYEcV7smWnRpoItepnE1lg2VlECWq1dQJ3lQ4A5QIzlQ5E5QJmNQ4XxQIimociHIkyFocBTkyN4He4ObwYZm6jEO5Zxh3C95IMKdfoquIyUeeE8ugdXNecAH/AX8/y+FKw5b9hLBgN/iwRWHuHzB79c5LV9kNy5fKtdxBVYnYXBsC9BIGJzQpGQSBie2UYmEwSmNnidhcOoowpEwOGNYiklE3MVxjpCtxSUMnIQ0uKSR2CctLnFoP0mLS/6tOMgPj+pDAxFVOjwAAAAASUVORK5CYII='};
+var data=[['Japan','jp'],['Australia','au'],['United Kingdom','gb'],['New Zealand','nz'],['USA','us'],['Europe','eu'],['South Korea','kr']];
+var person='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>';
+function card(c){
+ return '<div class="sm-card"><span class="sm-sample">SAMPLE</span><span class="sm-ava">'+person+'</span>'
+ +'<span><b>Student Name</b><span class="sm-country"><img src="'+FLAGS[c[1]]+'" alt="">'+c[0]+'</span></span>'
+ +'<span class="sm-visa">VISA &#10003;</span></div>';
+}
+function row(list,rev){
+ var cards=list.map(card).join('');
+ return '<div class="sm-row'+(rev?' rev':'')+'"><div class="sm-track">'+cards+cards+'</div></div>';
+}
+var row2=data.slice().reverse();
+box.innerHTML=row(data,false)+row(row2,true);
 })();
 </script>
 </body></html>
